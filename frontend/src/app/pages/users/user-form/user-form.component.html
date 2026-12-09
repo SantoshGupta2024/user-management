@@ -1,0 +1,67 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-3">{{ isEdit ? 'Edit user' : 'New user' }}</h1>
+
+    @if (errorMessage()) {
+      <div class="alert alert-danger">{{ errorMessage() }}</div>
+    }
+
+    <form class="card shadow-sm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="card-body row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="username">Username</label>
+          <input id="username" class="form-control" formControlName="username"
+                 [class.is-invalid]="form.controls.username.invalid && form.controls.username.touched">
+          <app-field-errors [control]="form.controls.username" label="Username" />
+          @if (isEdit) {
+            <div class="form-text">Username cannot be changed.</div>
+          }
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email"
+                 [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched">
+          <app-field-errors [control]="form.controls.email" label="Email" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="firstName">First name</label>
+          <input id="firstName" class="form-control" formControlName="firstName"
+                 [class.is-invalid]="form.controls.firstName.invalid && form.controls.firstName.touched">
+          <app-field-errors [control]="form.controls.firstName" label="First name" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="lastName">Last name</label>
+          <input id="lastName" class="form-control" formControlName="lastName"
+                 [class.is-invalid]="form.controls.lastName.invalid && form.controls.lastName.touched">
+          <app-field-errors [control]="form.controls.lastName" label="Last name" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="password">{{ isEdit ? 'New password (leave blank to keep)' : 'Password' }}</label>
+          <input id="password" type="password" class="form-control" formControlName="password" autocomplete="new-password"
+                 [class.is-invalid]="form.controls.password.invalid && form.controls.password.touched">
+          <app-field-errors [control]="form.controls.password" label="Password" />
+          <div class="form-text">8-64 characters, at least one letter and one digit.</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="role">Role</label>
+          <select id="role" class="form-select" formControlName="role">
+            <option value="USER">USER</option>
+            <option value="ADMIN">ADMIN</option>
+          </select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <div class="form-check mb-2">
+            <input id="active" type="checkbox" class="form-check-input" formControlName="active">
+            <label class="form-check-label" for="active">Active</label>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-end gap-2">
+        <a class="btn btn-secondary" routerLink="/users">Cancel</a>
+        <button type="submit" class="btn btn-primary" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : (isEdit ? 'Save changes' : 'Create user') }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

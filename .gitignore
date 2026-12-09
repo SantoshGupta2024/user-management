@@ -1,0 +1,14 @@
+target/
+data/
+*.log
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+docs/build-pdf/node_modules/
+docs/build-pdf/out/

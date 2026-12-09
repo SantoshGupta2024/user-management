@@ -1,0 +1,25 @@
+<div class="card shadow-sm login-card">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-3">Sign in</h1>
+    @if (errorMessage()) {
+      <div class="alert alert-danger py-2">{{ errorMessage() }}</div>
+    }
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="username">Username</label>
+        <input id="username" class="form-control" formControlName="username" autocomplete="username" autofocus>
+        <app-field-errors [control]="form.controls.username" label="Username" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <input id="password" type="password" class="form-control" formControlName="password"
+               autocomplete="current-password">
+        <app-field-errors [control]="form.controls.password" label="Password" />
+      </div>
+      <button type="submit" class="btn btn-primary w-100" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in...' : 'Sign in' }}
+      </button>
+    </form>
+    <p class="text-muted small mt-3 mb-0">Demo accounts: admin/admin123, alice/alice123, bob/bob123</p>
+  </div>
+</div>

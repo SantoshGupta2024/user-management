@@ -1,0 +1,56 @@
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <h1 class="h3 mb-3">My Profile</h1>
+
+    @if (profile(); as p) {
+      <div class="card shadow-sm mb-4">
+        <div class="card-body">
+          <dl class="row mb-0">
+            <dt class="col-sm-3">Username</dt>
+            <dd class="col-sm-9">{{ p.username }}</dd>
+            <dt class="col-sm-3">Role</dt>
+            <dd class="col-sm-9">{{ p.role }}</dd>
+            <dt class="col-sm-3">Member since</dt>
+            <dd class="col-sm-9">{{ p.createdAt | date: 'medium' }}</dd>
+            <dt class="col-sm-3">Last updated</dt>
+            <dd class="col-sm-9 mb-0">{{ p.updatedAt | date: 'medium' }}</dd>
+          </dl>
+        </div>
+      </div>
+    }
+
+    @if (errorMessage()) {
+      <div class="alert alert-danger">{{ errorMessage() }}</div>
+    }
+
+    <form class="card shadow-sm" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="card-header">Edit details</div>
+      <div class="card-body row g-3">
+        <div class="col-md-12">
+          <label class="form-label" for="email">Email</label>
+          <input id="email" type="email" class="form-control" formControlName="email"
+                 [class.is-invalid]="form.controls.email.invalid && form.controls.email.touched">
+          <app-field-errors [control]="form.controls.email" label="Email" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="firstName">First name</label>
+          <input id="firstName" class="form-control" formControlName="firstName"
+                 [class.is-invalid]="form.controls.firstName.invalid && form.controls.firstName.touched">
+          <app-field-errors [control]="form.controls.firstName" label="First name" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="lastName">Last name</label>
+          <input id="lastName" class="form-control" formControlName="lastName"
+                 [class.is-invalid]="form.controls.lastName.invalid && form.controls.lastName.touched">
+          <app-field-errors [control]="form.controls.lastName" label="Last name" />
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-between">
+        <a routerLink="/profile/password">Change password</a>
+        <button type="submit" class="btn btn-primary" [disabled]="saving() || form.pristine">
+          {{ saving() ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
