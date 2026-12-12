@@ -1,0 +1,19 @@
+Option 1: Terminal (PowerShell or Git Bash in VS Code)
+
+cd C:\Users\SantoshKumar\project\user-management
+git status
+git add README.md docs/CODE-WALKTHROUGH.md docs/SYSTEM-DESIGN.md
+git commit -m "Add code walkthrough and system design docs"
+git push
+git status shows what changed. Expect README.md modified and the two new docs/ files.
+git add stages exactly those 3 files.
+git commit saves them locally, under your personal email.
+git push sends them to GitHub. You're already signed in from the earlier push, so it shouldn't ask again.
+
+Option 2: VS Code buttons
+
+File → Open Folder → C:\Users\SantoshKumar\project\user-management
+Click the Source Control icon on the left (Ctrl+Shift+G).
+Click + next to the 3 changed files to stage them.
+Type a message, for example "Add code walkthrough and system design docs", then click Commit.
+Click Sync Changes (or Push).
