@@ -9,6 +9,10 @@ A learning project: an Angular 19 single-page app and a Spring Boot 3.4 REST API
 **Full guide (architecture, build pipeline, code walkthrough, flows, API, test scenarios):**
 [docs/User-Management-Guide.pdf](docs/User-Management-Guide.pdf) (source: [docs/USER-MANAGEMENT-GUIDE.md](docs/USER-MANAGEMENT-GUIDE.md))
 
+**Start here if you are learning from this project:**
+* [docs/CODE-WALKTHROUGH.md](docs/CODE-WALKTHROUGH.md): every file and important method explained in the order a request travels, with legacy Java EE equivalents
+* [docs/SYSTEM-DESIGN.md](docs/SYSTEM-DESIGN.md): requirements, HLD, LLD (class, ER, API, security), sequence diagrams, trade-offs, production design, diagram tools
+
 ## Prerequisites
 
 | Tool | Version | Check |
